@@ -1,0 +1,123 @@
+{
+  "version": 2,
+  "id": "sample-apartment",
+  "property": {
+    "title": { "en": "Bright one-bedroom apartment", "ka": "ნათელი ბინა ერთი საძინებლით" },
+    "price": "$145,000",
+    "address": { "en": "Tbilisi", "ka": "თბილისი" },
+    "cta": {
+      "label": { "en": "Book a viewing", "ka": "ვიზიტის დაჯავშნა" },
+      "href": "#book"
+    }
+  },
+  "theme": {
+    "accent": "#a9c4b4",
+    "onAccent": "#14201a"
+  },
+  "start": "living",
+  "poster": "poster.jpg",
+  "floors": [
+    {
+      "id": "main",
+      "name": { "en": "Apartment", "ka": "ბინა" },
+      "plan": "plan.svg"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "living",
+      "name": { "en": "Living room", "ka": "მისაღები" },
+      "floor": "main",
+      "plan": { "x": 0.3577, "y": 0.7488 },
+      "view": { "yaw": 16, "pitch": -7 },
+      "panorama": "rooms/living.jpg",
+      "preview": "rooms/living-small.jpg",
+      "links": [
+        { "to": "kitchen", "yaw": 100.2, "pitch": -30.6 },
+        { "to": "hall", "yaw": 29.5, "pitch": -26.2 }
+      ],
+      "hotspots": [
+        {
+          "yaw": -144.9,
+          "pitch": -5.1,
+          "title": { "en": "South windows", "ka": "სამხრეთის ფანჯრები" },
+          "text": { "en": "Floor to ceiling, opening onto the deck.", "ka": "იატაკიდან ჭერამდე, გასასვლელით ტერასაზე." }
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": { "en": "Kitchen", "ka": "სამზარეულო" },
+      "floor": "main",
+      "plan": { "x": 0.6557, "y": 0.5789 },
+      "view": { "yaw": 112, "pitch": -8 },
+      "panorama": "rooms/kitchen.jpg",
+      "preview": "rooms/kitchen-small.jpg",
+      "links": [
+        { "to": "living", "yaw": -121.0, "pitch": -45.8 }
+      ],
+      "hotspots": [
+        {
+          "yaw": 104.2,
+          "pitch": -9.0,
+          "title": { "en": "Built-in appliances", "ka": "ჩაშენებული ტექნიკა" },
+          "text": { "en": "Induction hob, oven and extractor stay with the home.", "ka": "ინდუქციური ქურა, ღუმელი და გამწოვი რჩება სახლში." }
+        }
+      ]
+    },
+    {
+      "id": "hall",
+      "name": { "en": "Hall", "ka": "ჰოლი" },
+      "floor": "main",
+      "plan": { "x": 0.4911, "y": 0.2694 },
+      "view": { "yaw": 0, "pitch": -4 },
+      "panorama": "rooms/hall.jpg",
+      "preview": "rooms/hall-small.jpg",
+      "links": [
+        { "to": "living", "yaw": -175.9, "pitch": -46.9 },
+        { "to": "bedroom", "yaw": -90.0, "pitch": -49.1 },
+        { "to": "bathroom", "yaw": 90.0, "pitch": -48.0 }
+      ]
+    },
+    {
+      "id": "bedroom",
+      "name": { "en": "Bedroom", "ka": "საძინებელი" },
+      "floor": "main",
+      "plan": { "x": 0.3043, "y": 0.2451 },
+      "view": { "yaw": -62, "pitch": -8 },
+      "panorama": "rooms/bedroom.jpg",
+      "preview": "rooms/bedroom-small.jpg",
+      "links": [
+        { "to": "hall", "yaw": 99.5, "pitch": -51.0 }
+      ],
+      "hotspots": [
+        {
+          "yaw": -120.1,
+          "pitch": 0.0,
+          "title": { "en": "Fitted wardrobe", "ka": "ჩაშენებული კარადა" },
+          "text": { "en": "2.3 m wide.", "ka": "სიგანე 2.3 მ." }
+        }
+      ]
+    },
+    {
+      "id": "bathroom",
+      "name": { "en": "Bathroom", "ka": "აბაზანა" },
+      "floor": "main",
+      "plan": { "x": 0.7491, "y": 0.2451 },
+      "view": { "yaw": 38, "pitch": -8 },
+      "panorama": "rooms/bathroom.jpg",
+      "preview": "rooms/bathroom-small.jpg",
+      "links": [
+        { "to": "hall", "yaw": -96.3, "pitch": -39.6 }
+      ],
+      "hotspots": [
+        {
+          "yaw": 50.4,
+          "pitch": -25.6,
+          "title": { "en": "Freestanding bath", "ka": "ცალკე მდგომი აბაზანა" },
+          "text": { "en": "The shower mixer is on the left.", "ka": "შხაპის შემრევი მარცხნივ არის." }
+        }
+      ]
+    }
+  ]
+}

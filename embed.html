@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Property walkthrough</title>
+<!-- The page for iframes and for web views inside phone apps:
+     embed.html?config=/homes/villa/property.json&lang=ka&scene=kitchen&mood=day&autostart=1&accent=f0cfa0 -->
+<style>html,body{margin:0;height:100%;background:#14181c;overflow:hidden;font-family:system-ui,sans-serif}
+property-walkthrough{position:fixed;inset:0;width:100%;height:100%;aspect-ratio:auto}</style>
+<script src="walkthrough.js"></script>
+</head>
+<body>
+<script>
+{
+  const q = new URLSearchParams(location.search), el = document.createElement('property-walkthrough');
+  el.setAttribute('embed', '');
+  for (const k of ['config', 'lang', 'scene', 'mood', 'autostart', 'share-url']) if (q.has(k)) el.setAttribute(k, q.get(k));
+  if (/^[0-9a-f]{6}$/i.test(q.get('accent') || '')) el.style.setProperty('--walkthrough-accent', '#' + q.get('accent'));
+  // Tell the surrounding page or app what the visitor does.
+  for (const n of ['start', 'scene', 'hotspot', 'mood', 'share', 'cta', 'error']) el.addEventListener('walkthrough-' + n, e => {
+    const msg = { source: 'property-walkthrough', event: n, ...e.detail };
+    if (parent !== window) parent.postMessage(msg, '*');
+    const text = JSON.stringify(msg);
+    window.ReactNativeWebView?.postMessage(text);                   // React Native
+    window.Walkthrough?.postMessage?.(text);                        // Flutter and Android
+    window.webkit?.messageHandlers?.walkthrough?.postMessage(text); // iOS WKWebView
+  });
+  document.body.append(el);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Villa walkthrough demo</title>
+<meta name="claude:search" content="A demo property listing with a 3D walkthrough inside it. Visitors orbit a two-storey villa with a pool, fly from room to room, switch between day and twilight, open pins with room facts and follow a small floor plan. English and Georgian, dusk plum and peach colours. Also called a virtual tour, 360 tour or house viewer. Includes the code to embed it on a real estate site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wdth,wght@75..100,400..700&display=swap">
+<style>
+:root{--dusk:#2b2440;--deep:#1f1a2e;--peach:#f4bda2;--paper:#fff;--ink:#1f1a2e;--soft:#625b75;--line:#ddd8e4;--band:#fbe9e0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Noto Sans Georgian","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:20px}
+h1,h2,p,dl,dd,figure{margin:0}
+h1,h2{font-weight:600;font-stretch:84%;line-height:1.12;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4.6vw,50px)} h2{font-size:clamp(25px,3vw,34px)}
+button,a{font:inherit}
+:focus-visible{outline:3px solid #b4552d;outline-offset:3px}
+.top{background:var(--dusk);color:#fff;padding-bottom:88px}
+.top :focus-visible{outline-color:var(--peach)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px}
+header p{color:#d5cde6;font-size:15px}
+.langs{display:flex;flex:none;gap:4px}
+.langs button{min-height:44px;padding:0 14px;border:0;border-radius:8px;background:none;color:#fff;cursor:pointer}
+.langs button[aria-pressed=true]{background:#fff;color:var(--deep);font-weight:600}
+.title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;padding-block:18px 26px}
+.title p{color:#d5cde6;margin-top:8px}
+.title .price{color:var(--peach);font-size:clamp(28px,3.6vw,40px);font-weight:600;font-stretch:84%;line-height:1.1;margin:0}
+property-walkthrough{--walkthrough-radius:14px}
+.stage{margin-top:-1px}
+.under{margin-top:-60px;position:relative}
+.stills{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:start}
+[hidden]{display:none!important}
+.stills button{padding:0;border:0;background:none;color:inherit;text-align:start;cursor:pointer;border-radius:8px}
+.stills img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;transition:filter .2s}
+.stills button:hover img{filter:brightness(1.12)} .stills button[aria-current] img{box-shadow:0 0 0 3px var(--paper),0 0 0 6px #b4552d}
+.stills span{display:block;margin-top:10px;font-size:14px;line-height:1.35}
+.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 72px;padding-block:64px 72px}
+.about p{max-width:62ch;margin-top:16px}
+dl{display:grid;grid-template-columns:auto auto;border-top:1px solid var(--line)}
+dt,dd{padding:11px 0;border-bottom:1px solid var(--line)} dt{color:var(--soft)} dd{text-align:end;font-weight:600}
+.book{background:var(--band);padding-block:48px}
+.book .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+.book p{max-width:58ch;margin-top:10px}
+.btn{min-height:50px;padding:0 24px;border:0;border-radius:10px;background:var(--dusk);color:#fff;font-weight:600;cursor:pointer}
+.btn:hover{background:#403560}
+.code{padding-block:64px 80px}
+.head{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end;justify-content:space-between}.head p{max-width:60ch;margin-top:12px;color:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:26px 0 12px}
+.tabs button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:none;color:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.src{position:relative;background:var(--deep);color:#f1ecf8;border-radius:12px}
+pre{margin:0;padding:24px 20px;overflow:auto;max-height:460px;font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:2}
+.src button{position:absolute;top:12px;inset-inline-end:12px;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--peach);color:var(--deep);font-weight:600;cursor:pointer}
+footer{padding-block:22px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+@media(max-width:900px){.stills{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:6px 20px 8px;scroll-padding:20px}.stills button{flex:0 0 150px;scroll-snap-align:start}.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.stage{padding-inline:0}property-walkthrough{--walkthrough-radius:0px}pre{padding-top:72px;font-size:13px}header{flex-wrap:wrap-reverse;row-gap:8px}header p{flex:1 1 100%;font-size:14px;line-height:1.35}.langs{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<script src="walkthrough.js" defer></script>
+</head>
+<body>
+<div class="top">
+  <header class="wrap"><p data-t="demo">Demo listing. The villa is computer-made and not for sale.</p><div class="langs" role="group" aria-label="Language"><button id="en" lang="en" aria-pressed="true">English</button><button id="ka" lang="ka" aria-pressed="false">ქართული</button></div></header>
+  <div class="wrap title"><div><h1 data-t="title">Villa with a pool near Lisi Lake</h1><p data-t="where">Tbilisi, 192 m², two floors, 2 bedrooms</p></div><p class="price">$890,000</p></div>
+  <div class="wrap stage">
+    <property-walkthrough id="tour" plain-cover config="homes/villa/property.json"></property-walkthrough>
+  </div>
+</div>
+<main>
+  <div class="wrap under"><div class="stills" id="stills"></div></div>
+  <section class="wrap about">
+    <div><h2 data-t="h">Glass on two sides, evening sun on the terrace</h2><p data-t="p1">The living room and kitchen share one open floor behind a sliding glass wall. Oak stairs lead up to two bedrooms, and the main one opens onto a covered balcony over the pool.</p><p data-t="p2">Take the walkthrough above to see how the rooms connect. Press a pin for sizes and materials, or the sun button to compare day and evening.</p></div>
+    <dl id="facts"></dl>
+  </section>
+  <section class="book" id="book"><div class="wrap"><div><h2 data-t="book">Book a viewing</h2><p data-t="bookp">On a real listing, your own booking form or phone number goes here. The button inside the walkthrough leads to this spot.</p></div><button class="btn" data-walkthrough="homes/villa/property.json" data-scene="kitchen" data-mood="day" data-t="pop">Open the kitchen in a popup</button></div></section>
+  <section class="code" lang="en"><div class="wrap"><div class="head"><div><h2>Put it on your own listing pages</h2><p>Upload the widget folder to your server once. After that, each listing needs one tag and one JSON file.</p></div><button class="btn" id="swap">Load a different home above</button></div>
+    <div class="tabs" id="tabs"></div><div class="src"><button id="copy">Copy</button><pre id="src" tabindex="0"></pre></div></div></section>
+</main>
+<footer><div class="wrap" data-t="foot">Prices, sizes and the address are sample content.</div></footer>
+<script>
+{
+  const $ = id => document.getElementById(id), tour = $('tour');
+  const KA = { demo: 'სადემონსტრაციო განცხადება. ვილა კომპიუტერით არის შექმნილი და არ იყიდება.', title: 'ვილა აუზით ლისის ტბასთან', where: 'თბილისი, 192 მ², ორი სართული, 2 საძინებელი', h: 'შუშის ფასადი და საღამოს მზე ტერასაზე', p1: 'მისაღები და სამზარეულო ერთ ღია სივრცეს ქმნის მოსრიალე შუშის კედლის მიღმა. მუხის კიბე ადის ორ საძინებელთან, მთავარი საძინებლიდან კი გადახურულ აივანზე გახვალთ, აუზის ხედით.', p2: 'ვირტუალურ ტურში ნახავთ, როგორ უკავშირდება ოთახები ერთმანეთს. დააჭირეთ ნიშნულს ზომებისა და მასალების სანახავად, მზის ღილაკს კი დღისა და საღამოს შესადარებლად.', book: 'ვიზიტის დაჯავშნა', bookp: 'რეალურ განცხადებაში აქ თქვენი ჯავშნის ფორმა ან ტელეფონის ნომერი იქნება. ტურის ღილაკი მომხმარებელს აქ მოიყვანს.', pop: 'სამზარეულოს გახსნა ცალკე ფანჯარაში', foot: 'ფასი, ზომები და მისამართი სანიმუშოა.' };
+  const EN = Object.fromEntries([...document.querySelectorAll('[data-t]')].map(e => [e.dataset.t, e.textContent]));
+  const FACTS = [['House', 'სახლი', '192 m²', '192 მ²'], ['Terrace and pool', 'ტერასა და აუზი', '84 m²', '84 მ²'], ['Bedrooms', 'საძინებელი', '2', '2'], ['Floors', 'სართული', '2', '2'], ['Pool', 'აუზი', '11 × 4.3 m', '11 × 4.3 მ'], ['Glazing', 'მინა', 'Triple', 'სამმაგი']];
+  const ROOMS = [['terrace', 'Pool and terrace', 'აუზი და ტერასა'], ['living', 'Living room', 'მისაღები'], ['kitchen', 'Kitchen and dining', 'სამზარეულო და სასადილო'], ['landing', 'Upstairs landing', 'მეორე სართულის ჰოლი'], ['master', 'Main bedroom', 'მთავარი საძინებელი'], ['bedroom', 'Second bedroom', 'მეორე საძინებელი'], ['balcony', 'Balcony', 'აივანი']];
+  const speak = l => {
+    const ka = l === 'ka'; document.documentElement.lang = l; tour.setAttribute('lang', l);
+    for (const e of document.querySelectorAll('[data-t]')) e.textContent = (ka ? KA : EN)[e.dataset.t];
+    for (const k of ['en', 'ka']) $(k).setAttribute('aria-pressed', k === l);
+    $('facts').innerHTML = FACTS.map(f => `<dt>${f[+ka]}</dt><dd>${f[2 + ka]}</dd>`).join('');
+    $('stills').innerHTML = ROOMS.map(r => `<button data-room="${r[0]}"><img src="stills/${r[0]}.jpg" alt="" width="480" height="360"><span>${r[1 + ka]}</span></button>`).join('');
+    mark(tour.sceneId);
+  };
+  const mark = id => { for (const b of $('stills').children) b.toggleAttribute('aria-current', b.dataset.room === id); };
+  for (const k of ['en', 'ka']) $(k).onclick = () => speak(k);
+  // The photo strip drives the walkthrough through its public functions.
+  $('stills').onclick = async e => {
+    const id = e.target.closest('button')?.dataset.room; if (!id) return;
+    tour.scrollIntoView({ block: 'center' });
+    if (tour.engine) tour.goTo(id); else { tour.setAttribute('scene', id); tour.start(); }
+  };
+  tour.addEventListener('walkthrough-scene', e => mark(e.detail.scene));
+
+  const S = 'script', CODE = {
+    'In the page': `<${S} src="https://your-site.com/walkthrough/walkthrough.js" defer></${S}>\n\n<property-walkthrough\n  config="https://your-site.com/homes/villa/property.json"\n  lang="ka">\n</property-walkthrough>`,
+    'Popup button': `<${S} src="https://your-site.com/walkthrough/walkthrough.js" defer></${S}>\n\n<button data-walkthrough="https://your-site.com/homes/villa/property.json">\n  3D walkthrough\n</button>`,
+    'Iframe or app': `<iframe\n  src="https://your-site.com/walkthrough/embed.html?config=/homes/villa/property.json&lang=ka"\n  style="width:100%;aspect-ratio:16/9;border:0"\n  allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope; magnetometer; clipboard-write; web-share"\n  allowfullscreen></iframe>`,
+    'Villa JSON': 'homes/villa/property.json',
+    'Apartment JSON': 'homes/apartment/property.json',
+  };
+  let now = 'In the page';
+  const show = async k => {
+    now = k; for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.textContent === k);
+    if (CODE[k].endsWith('.json')) try { CODE[k] = await (await fetch(CODE[k])).text(); } catch { $('src').textContent = 'The JSON file could not be loaded.'; return; }
+    if (now === k) $('src').textContent = CODE[k];
+  };
+  $('tabs').append(...Object.keys(CODE).map(k => Object.assign(document.createElement('button'), { textContent: k, onclick: () => show(k) })));
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('src').textContent); $('copy').textContent = 'Copied'; } catch { getSelection().selectAllChildren($('src')); $('copy').textContent = 'Press Ctrl+C'; } setTimeout(() => { $('copy').textContent = 'Copy'; }, 2000); };
+  // A new property is only a new JSON address. This apartment has 360° photos and no 3D model.
+  $('swap').onclick = () => {
+    const villa = tour.getAttribute('config').includes('villa'); tour.removeAttribute('scene');
+    tour.toggleAttribute('plain-cover', !villa); tour.setAttribute('config', `homes/${villa ? 'apartment' : 'villa'}/property.json`);
+    $('swap').textContent = villa ? 'Bring the villa back' : 'Load a different home above'; $('stills').hidden = document.querySelector('.about').hidden = document.querySelector('.title').hidden = villa; tour.scrollIntoView({ block: 'center' });
+  };
+  show(now); speak('en');
+}
+</script>
+</body>
+</html>

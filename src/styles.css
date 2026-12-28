@@ -1,0 +1,38 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+@layer base {
+  :host{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;contain:layout paint;background:#14181c;border-radius:var(--walkthrough-radius,0);font-family:var(--walkthrough-font,inherit);line-height:1.4;font-size:15px;-webkit-text-size-adjust:100%;
+    --accent:var(--walkthrough-accent,#f0cfa0);--on-accent:var(--walkthrough-on-accent,#1b1612)}
+  :host([hidden]){display:none}
+  :host([popup]){position:fixed;width:0;height:0;aspect-ratio:auto;contain:none}
+  @media(max-width:640px){:host{aspect-ratio:4/5}}
+  /* The glass follows the light: smoked at twilight, clear by day. */
+  dialog{--glass:rgba(16,19,26,.46);--ink:#fff;--soft:rgba(255,255,255,.74);--edge:rgba(255,255,255,.18);--lift:rgba(255,255,255,.14);--sel:#fff;--onsel:#15181d}
+  dialog[data-light]{--glass:rgba(250,251,252,.66);--ink:#15191e;--soft:rgba(21,25,30,.76);--edge:rgba(255,255,255,.7);--lift:rgba(21,25,30,.09);--sel:#15191e;--onsel:#fff}
+  dialog::backdrop{background:#0c0e11}
+  button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  [hidden]{display:none!important}
+}
+@layer components {
+  .glass{background:var(--glass);color:var(--ink);border:1px solid var(--edge);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .icon{@apply grid h-11 w-11 flex-none place-items-center rounded-full transition-colors duration-200} .icon:hover{background:var(--lift)} .icon[aria-pressed=true]{background:var(--sel);color:var(--onsel)}
+  .icon svg,.pip svg{@apply h-5 w-5;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .seg{@apply h-9 whitespace-nowrap rounded-full px-4 text-[14px] font-medium transition-colors duration-200} .seg:hover{background:var(--lift)} .seg[aria-pressed=true],.seg[aria-current]{background:var(--sel);color:var(--onsel)}
+}
+.pin{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px;display:grid;place-items:center;pointer-events:auto;transition:opacity .3s}
+.pin i{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 2px 10px rgba(0,0,0,.4);transition:scale .2s,background .2s}
+.pin::before{content:"";position:absolute;inset:8px;border-radius:50%;border:1.5px solid #fff;animation:pulse 2.6s cubic-bezier(.2,.6,.3,1) infinite}
+.pin:hover i,.pin[aria-expanded=true] i{scale:1.35;background:var(--accent)}
+@keyframes pulse{0%{transform:scale(.45);opacity:.95}70%,100%{transform:scale(1.25);opacity:0}}
+.door{position:absolute;left:0;top:0;width:150px;margin:-26px 0 0 -75px;display:grid;justify-items:center;gap:6px;pointer-events:auto;transition:opacity .3s}
+.door i{width:60px;height:60px;border-radius:50%;border:2px solid #fff;transform:scaleY(var(--tilt,.4));background:rgba(255,255,255,.2);box-shadow:0 0 0 7px rgba(255,255,255,.16),0 3px 14px rgba(0,0,0,.35);transition:background .2s}
+.door:hover i,.door:focus-visible i{background:var(--accent)} .door:focus-visible{outline:0}
+.door span{position:absolute;top:calc(26px + 34px*var(--tilt,.4) + 10px)}
+.small .actions{flex-direction:column} .small .edges{top:auto;bottom:150px;transform:none;align-items:flex-end} .small .radar:not([hidden]){z-index:1} .small .map{width:170px} .cta{white-space:nowrap} .low .map{width:150px} .low .radar{padding:8px}
+.moving .pins,.moving .edges{opacity:0;pointer-events:none} .moving .pins *{pointer-events:none!important}
+.look .fadeable{opacity:.25}
+.pins,.edges,.fadeable{transition:opacity .35s}
+.live canvas{cursor:grab;touch-action:none} .live canvas:active{cursor:grabbing}
+.cone{transition:none}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.pin::before{transform:scale(1);opacity:.7}}

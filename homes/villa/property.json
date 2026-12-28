@@ -1,0 +1,482 @@
+{
+  "version": 2,
+  "id": "villa-lisi",
+  "property": {
+    "title": { "en": "Villa with a pool near Lisi Lake", "ka": "ვილა აუზით ლისის ტბასთან" },
+    "price": "$890,000",
+    "address": { "en": "Tbilisi", "ka": "თბილისი" },
+    "summary": { "en": "192 m², 2 bedrooms", "ka": "192 მ², 2 საძინებელი" },
+    "cta": {
+      "label": { "en": "Book a viewing", "ka": "ვიზიტის დაჯავშნა" },
+      "href": "#book"
+    }
+  },
+  "theme": {
+    "accent": "#f0cfa0",
+    "onAccent": "#1b1612"
+  },
+  "moods": [
+    "day",
+    "twilight"
+  ],
+  "mood": "twilight",
+  "start": "exterior",
+  "poster": "poster.jpg",
+  "geometry": "house.glb",
+  "exterior": {
+    "name": { "en": "Around the house", "ka": "სახლის გარშემო" },
+    "size": { "en": "192 m²", "ka": "192 მ²" },
+    "target": [7, 3.0, -0.5],
+    "radius": 23,
+    "elevation": 9,
+    "start": -18,
+    "entry": "terrace",
+    "views": {
+      "count": 24,
+      "hfov": 80,
+      "aspect": 1.5,
+      "image": "exterior/{mood}-{i}.webp",
+      "preview": "exterior/{mood}-{i}-small.webp"
+    },
+    "backdrop": {
+      "panorama": "exterior/{mood}-backdrop.webp",
+      "position": [7, 5, -0.5],
+      "beyond": 11
+    },
+    "hotspots": [
+      {
+        "position": [6.5, -0.05, 6.8],
+        "title": { "en": "Heated pool", "ka": "აუზი გათბობით" },
+        "text": { "en": "Underwater lights and a teak deck on three sides.", "ka": "წყალქვეშა განათება და ტიკის ხის იატაკი სამ მხარეს." },
+        "facts": [
+          [
+            { "en": "Size", "ka": "ზომა" },
+            { "en": "11 × 4.3 m", "ka": "11 × 4.3 მ" }
+          ]
+        ]
+      },
+      {
+        "position": [4.2, 4.35, 0.45],
+        "title": { "en": "Main bedroom balcony", "ka": "მთავარი საძინებლის აივანი" },
+        "text": { "en": "Faces south, over the pool.", "ka": "სამხრეთით, აუზის ხედით." },
+        "facts": [
+          [
+            { "en": "Size", "ka": "ზომა" },
+            { "en": "14 m²", "ka": "14 მ²" }
+          ]
+        ]
+      },
+      {
+        "position": [10.8, 1.8, 0.05],
+        "title": { "en": "Glass front", "ka": "შუშის ფასადი" },
+        "text": { "en": "Triple glazing on both floors.", "ka": "სამმაგი მინა ორივე სართულზე." }
+      },
+      {
+        "position": [2.3, 4.95, -5],
+        "title": { "en": "Timber screen", "ka": "ხის ფასადი" },
+        "text": { "en": "Oiled larch slats shade the west wall.", "ka": "ზეთით დამუშავებული ლარიქსის ფიცრები დასავლეთის კედელს მზისგან იცავს." }
+      },
+      {
+        "position": [9.9, 4.85, -8.15],
+        "title": { "en": "North window", "ka": "ჩრდილოეთის ფანჯარა" },
+        "text": { "en": "Lights the stairs and landing.", "ka": "ანათებს კიბესა და მეორე სართულს." }
+      }
+    ]
+  },
+  "floors": [
+    {
+      "id": "ground",
+      "name": { "en": "Ground", "ka": "1-ლი სართული" },
+      "plan": "plan-ground.svg",
+      "bounds": [-3.4, -8.7, 17, 11.2]
+    },
+    {
+      "id": "upper",
+      "name": { "en": "Upstairs", "ka": "მე-2 სართული" },
+      "plan": "plan-upper.svg",
+      "bounds": [1.2, -8.7, 15.2, 1.5]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "terrace",
+      "name": { "en": "Pool and terrace", "ka": "აუზი და ტერასა" },
+      "area": "exterior",
+      "floor": "ground",
+      "size": { "en": "84 m²", "ka": "84 მ²" },
+      "position": [7.3, 1.6, 2.7],
+      "view": {
+        "yaw": 205,
+        "pitch": -6
+      },
+      "panorama": "rooms/terrace-{mood}.webp",
+      "preview": "rooms/terrace-{mood}-small.webp",
+      "links": [
+        {
+          "to": "living",
+          "via": [
+            [6.4, 1.6, 0.1]
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "position": [4.5, -0.1, 6],
+          "title": { "en": "Heated pool", "ka": "აუზი გათბობით" },
+          "text": { "en": "Lit from below in the evening.", "ka": "საღამოს წყალქვეშა განათებით." },
+          "facts": [
+            [
+              { "en": "Size", "ka": "ზომა" },
+              { "en": "11 × 4.3 m", "ka": "11 × 4.3 მ" }
+            ],
+            [
+              { "en": "Depth", "ka": "სიღრმე" },
+              { "en": "1.6 m", "ka": "1.6 მ" }
+            ]
+          ]
+        },
+        {
+          "position": [11.2, 0.8, 1.6],
+          "title": { "en": "Outdoor lounge", "ka": "გარე მოსასვენებელი სივრცე" },
+          "text": { "en": "Covered by the balcony above and next to the kitchen.", "ka": "სამზარეულოს გვერდით, გადახურვის ქვეშ." },
+          "facts": [
+            [
+              { "en": "Seats", "ka": "ადგილი" },
+              "5"
+            ],
+            [
+              { "en": "Floor", "ka": "იატაკი" },
+              { "en": "Limestone", "ka": "კირქვა" }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living",
+      "name": { "en": "Living room", "ka": "მისაღები" },
+      "floor": "ground",
+      "size": { "en": "58 m²", "ka": "58 მ²" },
+      "position": [5.7, 1.6, -2.9],
+      "view": {
+        "yaw": -62,
+        "pitch": -4
+      },
+      "panorama": "rooms/living-{mood}.webp",
+      "preview": "rooms/living-{mood}-small.webp",
+      "links": [
+        {
+          "to": "terrace",
+          "via": [
+            [6.4, 1.6, 0.1]
+          ]
+        },
+        "kitchen",
+        {
+          "to": "landing",
+          "via": [
+            [5.7, 1.6, -5.7],
+            [3.3, 1.6, -6.15],
+            {
+              "position": [1.5, 1.6, -6.8],
+              "panorama": "rooms/stairs-low-{mood}.webp"
+            },
+            [2.1, 1.62, -7.34],
+            [3.5, 2.1, -7.38],
+            {
+              "position": [5.4, 3.6, -7.38],
+              "panorama": "rooms/stairs-high-{mood}.webp"
+            },
+            [7.1, 4.9, -7.38]
+          ],
+          "at": [3.4, 0.03, -6.4]
+        }
+      ],
+      "hotspots": [
+        {
+          "position": [0.55, 1.2, -3.9],
+          "title": { "en": "Fireplace wall", "ka": "ბუხრის კედელი" },
+          "text": { "en": "Linear gas fire set in dark marble.", "ka": "ხაზოვანი გაზის ბუხარი მუქ მარმარილოში." },
+          "facts": [
+            [
+              { "en": "Material", "ka": "მასალა" },
+              "Nero Marquina"
+            ],
+            [
+              { "en": "Width", "ka": "სიგანე" },
+              { "en": "3.2 m", "ka": "3.2 მ" }
+            ]
+          ]
+        },
+        {
+          "position": [3.4, 1.9, -0.05],
+          "title": { "en": "Sliding glass wall", "ka": "მოსრიალე შუშის კედელი" },
+          "text": { "en": "Opens the whole room to the terrace.", "ka": "ოთახს სრულად აერთიანებს ტერასასთან." },
+          "facts": [
+            [
+              { "en": "Size", "ka": "ზომა" },
+              { "en": "6.9 × 2.8 m", "ka": "6.9 × 2.8 მ" }
+            ],
+            [
+              { "en": "Glazing", "ka": "მინა" },
+              { "en": "Triple", "ka": "სამმაგი" }
+            ]
+          ]
+        },
+        {
+          "position": [5.2, 2.0, -6.9],
+          "title": { "en": "Floating stairs", "ka": "კონსოლური კიბე" },
+          "text": { "en": "Oak steps with light under each tread.", "ka": "მუხის საფეხურები ქვედა განათებით." },
+          "facts": [
+            [
+              { "en": "Material", "ka": "მასალა" },
+              { "en": "Solid oak", "ka": "მუხის მასივი" }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": { "en": "Kitchen and dining", "ka": "სამზარეულო და სასადილო" },
+      "floor": "ground",
+      "size": { "en": "34 m²", "ka": "34 მ²" },
+      "position": [8.5, 1.6, -3.1],
+      "view": {
+        "yaw": 82,
+        "pitch": -8
+      },
+      "panorama": "rooms/kitchen-{mood}.webp",
+      "preview": "rooms/kitchen-{mood}-small.webp",
+      "links": [
+        "living"
+      ],
+      "hotspots": [
+        {
+          "position": [11.1, 0.95, -2.75],
+          "title": { "en": "Marble island", "ka": "მარმარილოს კუნძული" },
+          "text": { "en": "Seats four, with a sink and storage.", "ka": "ოთხი დასაჯდომი ადგილი, ნიჟარა და შესანახი სივრცე." },
+          "facts": [
+            [
+              { "en": "Size", "ka": "ზომა" },
+              { "en": "3.2 × 1.15 m", "ka": "3.2 × 1.15 მ" }
+            ],
+            [
+              { "en": "Material", "ka": "მასალა" },
+              "Calacatta"
+            ]
+          ]
+        },
+        {
+          "position": [11.6, 0.5, -4.78],
+          "title": { "en": "Built-in appliances", "ka": "ჩაშენებული ტექნიკა" },
+          "text": { "en": "Induction hob, oven, fridge and dishwasher stay with the home.", "ka": "ინდუქციური ქურა, ღუმელი, მაცივარი და ჭურჭლის სარეცხი მანქანა რჩება სახლში." }
+        },
+        {
+          "position": [9.8, 0.85, -1.45],
+          "title": { "en": "Dining for six", "ka": "სასადილო ექვს ადამიანზე" },
+          "text": { "en": "Walnut table beside the garden windows.", "ka": "კაკლის ხის მაგიდა ბაღის ფანჯრებთან." },
+          "facts": [
+            [
+              { "en": "Size", "ka": "ზომა" },
+              { "en": "2.6 × 1.0 m", "ka": "2.6 × 1.0 მ" }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "landing",
+      "name": { "en": "Upstairs landing", "ka": "მეორე სართულის ჰოლი" },
+      "floor": "upper",
+      "size": { "en": "16 m²", "ka": "16 მ²" },
+      "position": [8.3, 4.95, -7.25],
+      "view": {
+        "yaw": 62,
+        "pitch": -6
+      },
+      "panorama": "rooms/landing-{mood}.webp",
+      "preview": "rooms/landing-{mood}-small.webp",
+      "links": [
+        {
+          "to": "living",
+          "via": [
+            [7.1, 4.9, -7.38],
+            {
+              "position": [5.4, 3.6, -7.38],
+              "panorama": "rooms/stairs-high-{mood}.webp"
+            },
+            [3.5, 2.1, -7.38],
+            [2.1, 1.62, -7.34],
+            {
+              "position": [1.5, 1.6, -6.8],
+              "panorama": "rooms/stairs-low-{mood}.webp"
+            },
+            [3.3, 1.6, -6.15],
+            [5.7, 1.6, -5.7]
+          ],
+          "at": [6.95, 3.35, -7.38]
+        },
+        {
+          "to": "master",
+          "via": [
+            [7.75, 4.95, -6.6]
+          ]
+        },
+        {
+          "to": "bedroom",
+          "via": [
+            [9.25, 4.95, -6.65]
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "position": [10.6, 4.95, -7.95],
+          "title": { "en": "Mountain view", "ka": "ხედი მთებზე" },
+          "text": { "en": "Full-width window facing north.", "ka": "ფართო ფანჯარა ჩრდილოეთის მხარეს." },
+          "facts": [
+            [
+              { "en": "Size", "ka": "ზომა" },
+              { "en": "5.7 × 2.4 m", "ka": "5.7 × 2.4 მ" }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "master",
+      "name": { "en": "Main bedroom", "ka": "მთავარი საძინებელი" },
+      "floor": "upper",
+      "size": { "en": "26 m²", "ka": "26 მ²" },
+      "position": [6.5, 4.95, -3.9],
+      "view": {
+        "yaw": -78,
+        "pitch": -6
+      },
+      "panorama": "rooms/master-{mood}.webp",
+      "preview": "rooms/master-{mood}-small.webp",
+      "links": [
+        {
+          "to": "balcony",
+          "via": [
+            [7.2, 4.95, -2.0]
+          ]
+        },
+        {
+          "to": "landing",
+          "via": [
+            [7.75, 4.95, -6.6]
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "position": [5.2, 4.85, -5.98],
+          "title": { "en": "Fitted wardrobe", "ka": "ჩაშენებული კარადა" },
+          "text": { "en": "Six doors, floor to ceiling.", "ka": "ექვსკარიანი, იატაკიდან ჭერამდე." },
+          "facts": [
+            [
+              { "en": "Width", "ka": "სიგანე" },
+              { "en": "3.8 m", "ka": "3.8 მ" }
+            ]
+          ]
+        },
+        {
+          "position": [4.3, 4.0, -3.6],
+          "title": { "en": "Room for a king-size bed", "ka": "სივრცე დიდი საწოლისთვის" },
+          "text": { "en": "Reading lights on both sides.", "ka": "საკითხავი განათება ორივე მხარეს." },
+          "facts": [
+            [
+              { "en": "Room", "ka": "ოთახი" },
+              { "en": "5.7 × 4.5 m", "ka": "5.7 × 4.5 მ" }
+            ],
+            [
+              { "en": "Height", "ka": "სიმაღლე" },
+              { "en": "2.8 m", "ka": "2.8 მ" }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bedroom",
+      "name": { "en": "Second bedroom", "ka": "მეორე საძინებელი" },
+      "floor": "upper",
+      "size": { "en": "36 m²", "ka": "36 მ²" },
+      "position": [10.6, 4.95, -3.4],
+      "view": {
+        "yaw": 108,
+        "pitch": -8
+      },
+      "panorama": "rooms/bedroom-{mood}.webp",
+      "preview": "rooms/bedroom-{mood}-small.webp",
+      "links": [
+        {
+          "to": "landing",
+          "via": [
+            [9.25, 4.95, -6.65]
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "position": [8.75, 4.2, -3.2],
+          "title": { "en": "Study corner", "ka": "სამუშაო კუთხე" },
+          "text": { "en": "Two-metre desk away from the bed.", "ka": "ორმეტრიანი მაგიდა საწოლისგან მოშორებით." }
+        },
+        {
+          "position": [11.3, 4.85, -0.1],
+          "title": { "en": "Garden window", "ka": "ფანჯარა ბაღისკენ" },
+          "text": { "en": "Looks south over the pool.", "ka": "სამხრეთის მხარე, ხედით აუზზე." },
+          "facts": [
+            [
+              { "en": "Size", "ka": "ზომა" },
+              { "en": "4.2 × 2.6 m", "ka": "4.2 × 2.6 მ" }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balcony",
+      "name": { "en": "Balcony", "ka": "აივანი" },
+      "area": "exterior",
+      "floor": "upper",
+      "size": { "en": "14 m²", "ka": "14 მ²" },
+      "position": [6.6, 4.95, -0.75],
+      "view": {
+        "yaw": 188,
+        "pitch": -12
+      },
+      "panorama": "rooms/balcony-{mood}.webp",
+      "preview": "rooms/balcony-{mood}-small.webp",
+      "links": [
+        {
+          "to": "master",
+          "via": [
+            [7.2, 4.95, -2.0]
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "position": [4.9, 4.35, 0.39],
+          "title": { "en": "Glass balustrade", "ka": "შუშის მოაჯირი" },
+          "text": { "en": "Keeps the view open when you sit down.", "ka": "ხედს მჯდომარესაც არ უფარავს." },
+          "facts": [
+            [
+              { "en": "Height", "ka": "სიმაღლე" },
+              { "en": "1.05 m", "ka": "1.05 მ" }
+            ]
+          ]
+        },
+        {
+          "position": [4.25, 3.8, -0.45],
+          "title": { "en": "Sheltered seating", "ka": "გადახურული მოსასვენებელი" },
+          "text": { "en": "The roof reaches 1.1 m past the railing line.", "ka": "სახურავი აივანს სრულად ფარავს." }
+        }
+      ]
+    }
+  ]
+}
